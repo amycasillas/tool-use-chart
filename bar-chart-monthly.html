@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tool Usage — Monthly Bar Chart</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">Tool Usage - iOS</h1>
+        <span class="app-subtitle">5-Month Overview</span>
+      </div>
+      <div class="header-right">
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="file-input" accept=".xlsx,.xls,.csv" hidden>
+          <span class="upload-icon">⬆</span>
+          <span id="upload-label">Import Excel</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary cards -->
+    <div class="summary-cards" id="summary-cards" style="display:none;">
+      <div class="card">
+        <p class="card-label">Top Tool</p>
+        <p class="card-value" id="stat-top">—</p>
+      </div>
+      <div class="card">
+        <p class="card-label">2nd Most Used Tool</p>
+        <p class="card-value" id="stat-second">—</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Tools Tracked</p>
+        <p class="card-value" id="stat-tools">—</p>
+      </div>
+    </div>
+
+    <!-- Chart controls -->
+    <div class="controls" id="controls" style="display:none;">
+      <div class="control-group">
+        <label for="chart-type">Chart Type</label>
+        <select id="chart-type">
+          <option value="bar">Bar</option>
+          <option value="line">Line</option>
+          <option value="doughnut">Doughnut</option>
+        </select>
+      </div>
+      <div class="toggle-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="stacked-toggle"> Stacked
+        </label>
+      </div>
+      <div class="control-group">
+        <label for="month-select">Month</label>
+        <select id="month-select">
+          <option value="">— All months —</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="highlight-select">Highlight Tool</label>
+        <select id="highlight-select">
+          <option value="">— All tools —</option>
+        </select>
+      </div>
+      <button class="clear-btn" id="clear-btn">✕ Clear</button>
+    </div>
+
+    <!-- Chart area -->
+    <div class="chart-area" id="chart-area">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">📊</div>
+        <p class="empty-title">No data yet</p>
+        <p class="empty-hint">Import an Excel file to get started.<br>
+          Expected format: first column = Tool names, next 3 columns = Month 1, Month 2, Month 3.</p>
+        <button class="browse-btn" id="browse-btn">Import Excel file</button>
+      </div>
+      <canvas id="chart-canvas" style="display:none;"></canvas>
+    </div>
+
+    <p class="error-msg" id="error-msg"></p>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

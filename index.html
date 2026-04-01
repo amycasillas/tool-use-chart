@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tool Usage — Weekly Charts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">Tool Usage - iOS</h1>
+        <span class="app-subtitle">Weekly Overview of Free and Paid tools</span>
+      </div>
+    </header>
+
+    <!-- Summary cards: top tool per weekly table -->
+    <div class="summary-cards" id="summary-cards">
+      <div class="card">
+        <p class="card-label">Top Tool — All Users</p>
+        <p class="card-value" id="stat-all">—</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Second Top Tool</p>
+        <p class="card-value" id="stat-second">—</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Top Paid Tool — Paid Users</p>
+        <p class="card-value" id="stat-paid">—</p>
+      </div>
+    </div>
+
+    <!-- Weekly line chart — All Users -->
+    <div class="chart-section" style="margin-top: 40px;">
+      <h2 class="section-title">Weekly Tool Use - iOS - All Users</h2>
+      <div class="chart-area">
+        <canvas id="weekly-chart-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Weekly line chart — Free Users -->
+    <div class="chart-section" style="margin-top: 80px;">
+      <h2 class="section-title">Weekly Tool Use - iOS - Free Users</h2>
+      <div class="chart-area">
+        <canvas id="weekly-chart-free-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Weekly line chart — Paid Users -->
+    <div class="chart-section" style="margin-top: 80px;">
+      <h2 class="section-title">Weekly Tool Use - iOS - Paid Users</h2>
+      <div class="chart-area">
+        <canvas id="weekly-chart-paid-canvas"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="weekly-charts.js"></script>
+</body>
+</html>
